@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A surprise for Manoj 🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ===== HERO / GIFT BOX ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__ambient" aria-hidden="true">
+      <span class="dot dot--1"></span>
+      <span class="dot dot--2"></span>
+      <span class="dot dot--3"></span>
+      <span class="dot dot--4"></span>
+      <span class="dot dot--5"></span>
+      <span class="dot dot--6"></span>
+    </div>
+
+    <p class="hero__eyebrow">a small surprise, made for</p>
+    <h1 class="hero__name">Manoj</h1>
+
+    <button class="gift" id="gift-button" aria-label="Untie the ribbon to open your gift">
+      <svg class="gift__svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- box body -->
+        <rect class="gift__body" x="35" y="80" width="150" height="100" rx="8" fill="var(--color-coral)"/>
+        <!-- box lid -->
+        <g class="gift__lid">
+          <rect x="25" y="55" width="170" height="32" rx="8" fill="var(--color-marigold)"/>
+          <!-- bow -->
+          <g class="gift__bow">
+            <path d="M110 55 C 80 20, 40 30, 60 55 C 40 30, 90 10, 110 55 Z" fill="var(--color-cream)"/>
+            <path d="M110 55 C 140 20, 180 30, 160 55 C 180 30, 130 10, 110 55 Z" fill="var(--color-cream)"/>
+            <circle cx="110" cy="55" r="9" fill="var(--color-teal)"/>
+          </g>
+        </g>
+        <!-- ribbon strips -->
+        <rect class="gift__ribbon-v" x="102" y="55" width="16" height="125" fill="var(--color-cream)"/>
+        <rect class="gift__ribbon-h" x="35" y="120" width="150" height="16" fill="var(--color-cream)"/>
+      </svg>
+    </button>
+
+    <p class="hero__hint" id="hero-hint">tap the ribbon</p>
+  </section>
+
+  <!-- ===== REVEALED CONTENT ===== -->
+  <main class="reveal" id="reveal">
+
+    <section class="message">
+      <p class="message__eyebrow">02 — the actual point of this website</p>
+      <h2 class="message__headline">Happy Birthday, Manoj!</h2>
+      <p class="message__body">
+        Another trip around the sun for one of the good ones. Here's to the year ahead being
+        louder, funnier, and a little more ridiculous than the last — you've earned it.
+        Everyone below stopped what they were doing to say so themselves.
+      </p>
+      <p class="message__edit-note">
+        (Whoever's setting this up — replace this paragraph with something real and specific to Manoj.
+        It'll land ten times harder than anything generic.)
+      </p>
+    </section>
+
+    <section class="memories">
+      <p class="memories__eyebrow">03 — a few memories</p>
+      <h2 class="memories__headline">Moments worth keeping</h2>
+      <div class="memories__grid">
+        <figure class="memory-tile">
+          <figcaption>swap me for a real photo<br><span>memories/photo-1.jpg</span></figcaption>
+        </figure>
+        <figure class="memory-tile">
+          <figcaption>swap me for a real photo<br><span>memories/photo-2.jpg</span></figcaption>
+        </figure>
+        <figure class="memory-tile">
+          <figcaption>swap me for a real photo<br><span>memories/photo-3.jpg</span></figcaption>
+        </figure>
+        <figure class="memory-tile">
+          <figcaption>swap me for a real photo<br><span>memories/photo-4.jpg</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guestbook" id="guestbook">
+      <p class="guestbook__eyebrow">04 — the wall of wishes</p>
+      <h2 class="guestbook__headline">Everyone's saying happy birthday</h2>
+      <p class="guestbook__subhead">Live, and saved for good — add yours below.</p>
+
+      <form class="guestbook__form" id="wish-form">
+        <div class="field">
+          <label for="wish-name">Your name</label>
+          <input type="text" id="wish-name" name="name" maxlength="60" placeholder="e.g. Priya" required />
+        </div>
+        <div class="field">
+          <label for="wish-message">Your wish for Manoj</label>
+          <textarea id="wish-message" name="message" maxlength="500" rows="3" placeholder="Say something nice (or chaotic)." required></textarea>
+        </div>
+        <button type="submit" class="guestbook__submit">Add my wish</button>
+        <p class="guestbook__status" id="wish-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <ul class="guestbook__list" id="wish-list" aria-live="polite">
+        <!-- wishes render here -->
+      </ul>
+    </section>
+
+    <footer class="cake-footer">
+      <p class="cake-footer__eyebrow">one more thing</p>
+      <button class="cake" id="cake-button" aria-label="Blow out the candles and make a wish">
+        <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="80" width="140" height="50" rx="6" fill="var(--color-coral)"/>
+          <rect x="30" y="80" width="140" height="14" fill="var(--color-cream)" opacity="0.25"/>
+          <rect x="45" y="60" width="110" height="24" rx="6" fill="var(--color-marigold)"/>
+          <g class="candle" id="candle-1">
+            <rect x="60" y="35" width="8" height="26" fill="var(--color-cream)"/>
+            <ellipse class="flame" cx="64" cy="30" rx="6" ry="9" fill="#FFD27D"/>
+          </g>
+          <g class="candle" id="candle-2">
+            <rect x="96" y="30" width="8" height="31" fill="var(--color-cream)"/>
+            <ellipse class="flame" cx="100" cy="25" rx="6" ry="9" fill="#FFD27D"/>
+          </g>
+          <g class="candle" id="candle-3">
+            <rect x="132" y="35" width="8" height="26" fill="var(--color-cream)"/>
+            <ellipse class="flame" cx="136" cy="30" rx="6" ry="9" fill="#FFD27D"/>
+          </g>
+        </svg>
+      </button>
+      <p class="cake-footer__caption" id="cake-caption">blow out the candles, make a wish</p>
+      <p class="cake-footer__signoff">made with way too much affection, for Manoj's big day 🎉</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

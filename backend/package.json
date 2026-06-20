@@ -1,0 +1,12 @@
+{
+  "name": "manoj-birthday-site",
+  "version": "1.0.0",
+  "description": "A surprise birthday website for Manoj, with a live guestbook backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
